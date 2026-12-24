@@ -1,0 +1,6 @@
+migration_review:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/sales.duckdb

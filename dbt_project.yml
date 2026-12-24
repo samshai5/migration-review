@@ -1,0 +1,4 @@
+name: migration_review
+version: "1.0.0"
+profile: migration_review
+model-paths: ["models"]

@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: stg_legacy_sales
+    columns:
+      - name: sale_id
+        data_tests: [unique, not_null]
+      - name: price
+        data_tests: [not_null]
+  - name: sales_by_make
+    columns:
+      - name: make
+        data_tests: [unique, not_null]
