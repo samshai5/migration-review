@@ -12,6 +12,7 @@ CHECKS = {
         (select sale_id from migrated_sales group by sale_id having count(*) > 1)""",
     "null_values": """select count(*) from migrated_sales
         where sale_id is null or make is null or sale_date is null or price is null""",
+    "invalid_prices": "select count(*) from migrated_sales where price <= 0",
     "changed_rows": """select count(distinct l.sale_id) from legacy_sales l
         join migrated_sales m using (sale_id)
         where l.make is distinct from m.make
