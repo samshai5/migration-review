@@ -22,3 +22,14 @@ def test_planted_errors_are_caught(tmp_path):
     assert results["null_values"] == 1
     assert results["changed_rows"] == 2  # the null price and the changed price
     assert results["price_total_difference"] > 0
+    
+    
+def test_invalid_price_is_caught(tmp_path):
+    import duckdb
+
+    db = str(tmp_path / "negative.duckdb")
+    build(db, plant_errors=False)
+    con = duckdb.connect(db)
+    con.execute("update migrated_sales set price = -1 where sale_id = 1")
+    con.close()
+    assert run_checks(db)["invalid_prices"] == 1
